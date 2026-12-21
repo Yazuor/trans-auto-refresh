@@ -2,7 +2,14 @@
 
 Automatyczne odswiezanie ofert frachtowych w Trans.eu przez Tampermonkey.
 
-Aktualna wersja: **4.51**
+Aktualna wersja **4.52**
+
+### Poprawka 4.52
+
+- Po zawieszeniu listy skrypt ponownie wyszukuje usługę i ponawia odczyt. Po dwóch zawieszeniach odśwież kartę prowadzącą klawiszem F5. Po błędzie 404 pierwszej strony skrypt ponawia odczyt raz w danym cyklu.
+- Powtarzające się identyfikatory liczą się tylko raz. Skrypt pomija ukryte publikacje i przerywa cykl przy zapętlonej liście.
+- Podczas weryfikacji po 429 skrypt wstrzymuje kolejne wysyłki i czeka na wynik pierwotnej operacji Trans.eu. Sam nie powtarza wysyłki w trakcie weryfikacji. Niepotwierdzony wynik nie zwiększa licznika sukcesów.
+- Pozostają dotychczasowe ustawienia tempa, limitów i autorów. Po instalacji odśwież wszystkie otwarte karty Trans.eu.
 
 ### Poprawka 4.51
 
@@ -80,7 +87,7 @@ Przykladowa konfiguracja:
 ```json
 {
   "enabled": true,
-  "latestVersion": "4.51",
+  "latestVersion": "4.52",
   "message": ""
 }
 ```
